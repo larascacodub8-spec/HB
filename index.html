@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Happy Birthday, My Love ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="topbar">
+    <a href="#top" class="brand">Для Николаши ✦</a>
+    <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#why">О тебе</a>
+      <a href="#reasons">Фраза дня</a>
+      <a href="#gallery">Кадры</a>
+      <a href="#boxes">Коробки</a>
+      <a href="#coupons">Купоны</a>
+      <a href="#quiz">Квиз</a>
+      <a href="#letter">Письмо</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Интерактивный первый экран со звёздной надписью -->
+    <section class="star-hero">
+      <canvas id="star-text-canvas"></canvas>
+      <div class="star-hero__overlay">
+        <p class="star-hero__hint">Проведи мышкой или пальцем по звёздам</p>
+        <div class="star-hero__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="reassemble-btn">Собрать заново ✦</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="constellation-btn">Созвездие: выкл</button>
+          <a href="#intro" class="btn btn--primary btn--sm">Листать вниз ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Приветствие + фото -->
+    <section id="intro" class="hero reveal">
+      <div class="hero__content">
+        <span class="pill">С днём рождения • Специально для тебя</span>
+        <h1 class="hero__title">С днём рождения, <span>любимый!</span></h1>
+        <p class="hero__subtitle">
+          Я очень сильно тебя люблю и собрала здесь частички того, за что я тебя обожаю
+          и что я хочу пожелать тебе в этот день ✦
+        </p>
+        <div class="hero__actions">
+          <a href="#quiz" class="btn btn--primary">Пройти квиз</a>
+          <a href="#boxes" class="btn btn--ghost">Открыть сюрпризы</a>
+        </div>
+      </div>
+
+      <div class="hero__card glass">
+        <div class="hero__photo-wrap">
+          <img src="images/together-stairs.jpg" alt="Мы вместе" />
+        </div>
+        <div class="hero__caption">
+          <strong>Моё солнышко</strong>
+          <span>Как же замечательно, что ты всегда рядом — и в пути, и в жизни</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Почему ты самый классный -->
+    <section id="why" class="section reveal">
+      <div class="section__head">
+        <span class="pill">О тебе</span>
+        <h2>Почему ты самый классный</h2>
+        <p class="section__desc">Несколько вещей, которые я в тебе особенно ценю каждый день.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card glass">
+          <div class="card__icon">🏍️</div>
+          <h3>Ты настоящий профи</h3>
+          <p>
+            Больше 10 лет за рулём, мотоинструктор, который шарит в мотоциклах от и до
+            и может сам их чинить. Рядом с таким человеком не страшно ни на одной трассе.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card__icon">🥊</div>
+          <h3>Характер и база</h3>
+          <p>
+            Кикбоксёр — пусть сейчас тренировки не на первом месте, но стержень чувствуется.
+            Одним словом машина-убийца, но которая умеет быть мягкой и заботливой.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card__icon">✦</div>
+          <h3>Выбор и забота</h3>
+          <p>
+            Ты всегда выбираешь лучшее для нас и для наших планов. Я вижу, как ты заботишься
+            о том, чтобы нам было комфортно и интересно вместе.
+          </p>
+        </article>
+
+        <article class="card glass">
+          <div class="card__icon">💜</div>
+          <h3>Ты всё делаешь для меня</h3>
+          <p>
+            Я замечаю каждый твой жест, помощь и участие. Спасибо, что так бережно относишься
+            ко мне и к нашим планам.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Генератор причин -->
+    <section id="reasons" class="section reveal">
+      <div class="section__head">
+        <span class="pill">Мини-генератор</span>
+        <h2>Ещё одна причина тебя любить</h2>
+      </div>
+      <div class="reason-box glass">
+        <p class="reason-box__text" id="reason-text">
+          Нажми на кнопку — вытащим ещё один факт или тёплую фразу специально для тебя.
+        </p>
+        <button type="button" class="btn btn--primary btn--sm" id="next-reason-btn">
+          Показать ещё ✦
+        </button>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="section reveal">
+      <div class="section__head">
+        <span class="pill">Фотоархив</span>
+        <h2>Наши любимые кадры</h2>
+      </div>
+
+      <div class="gallery">
+        <figure class="photo-card glass" data-caption="Боевой настрой в гараже перед стартом">
+          <img src="images/moto-garage.jpg" alt="У мотоцикла в гараже" />
+          <figcaption>Гаражный вайб</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Мы — команда">
+          <img src="images/together-stairs.jpg" alt="Вместе на ступеньках" />
+          <figcaption>Мы</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Слёт и мотоциклы">
+          <img src="images/moto-meet.jpg" alt="Мото-встреча" />
+          <figcaption>Мото-день</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Трасса и стиль">
+          <img src="images/car-road.jpg" alt="На дороге" />
+          <figcaption>Красавчик мой</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Самый опасный даритель цветов в мире">
+          <img src="images/flowers-meme.jpg" alt="С букетом" />
+          <figcaption>Сюрприз с букетом</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Домашний вечер без фильтров">
+          <img src="images/kitchen-meme.jpg" alt="Дома на кухне" />
+          <figcaption>Домашний архив</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="На улице у байка">
+          <img src="images/street-moto.jpg" alt="У мотоцикла" />
+          <figcaption>Мой любимкинс</figcaption>
+        </figure>
+        <figure class="photo-card glass" data-caption="Свои люди">
+          <img src="images/crew-story.jpg" alt="Общее фото" />
+          <figcaption>Нелегалы</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Подарочные коробки -->
+    <section id="boxes" class="section reveal">
+      <div class="section__head">
+        <span class="pill">Интерактив</span>
+        <h2>Подарочные коробки</h2>
+        <p class="section__desc" id="boxes-progress">Открыто 0 из 4 коробок</p>
+      </div>
+      <div class="boxes-grid" id="gift-boxes"></div>
+      <div class="secret-toast glass" id="boxes-finale" hidden>
+        Все 4 коробки открыты ✦ Главный подарок уже рядом — наша жизнь и наши планы.
+      </div>
+    </section>
+
+    <!-- Купоны желаний -->
+    <section id="coupons" class="section reveal">
+      <div class="section__head">
+        <span class="pill">Личный доступ</span>
+        <h2>Купоны желаний</h2>
+        <p class="section__desc">Кликни по купону, чтобы активировать его в любой день.</p>
+      </div>
+      <div class="coupons-grid" id="coupons-list"></div>
+    </section>
+
+    <!-- Расширенный квиз -->
+    <section id="quiz" class="section reveal">
+      <div class="section__head">
+        <span class="pill">6 вопросов</span>
+        <h2>Большой мини-квиз</h2>
+        <p class="section__desc" id="quiz-progress">Вопрос 1 из 6</p>
+      </div>
+
+      <div class="quiz-card glass">
+        <h3 class="quiz-question" id="quiz-question"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-result" id="quiz-result" aria-live="polite"></div>
+        <div class="quiz-nav">
+          <button type="button" class="btn btn--ghost btn--sm" id="quiz-next-btn" hidden>
+            Следующий вопрос →
+          </button>
+          <button type="button" class="btn btn--primary btn--sm" id="quiz-restart-btn" hidden>
+            Пройти заново ✦
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секретное письмо -->
+    <section id="letter" class="section reveal">
+      <div class="section__head">
+        <span class="pill">От всего сердца</span>
+        <h2>Секретное письмо</h2>
+      </div>
+
+      <div class="letter-card glass">
+        <button type="button" class="btn btn--primary" id="open-letter-btn">
+          Открыть письмо 💌
+        </button>
+        <div class="letter-paper" id="letter-paper" hidden>
+          <p id="typewriter-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Лайтбокс -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  
+  <footer class="footer">
+    Сделано с огромной любовью • Главный подарок уже ждёт тебя в жизни (это я) ✦
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
